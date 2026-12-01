@@ -35,7 +35,7 @@ pub fn read_custom_command(cli_command: Command) -> CustomCommand {
     };
     
     let command = match command {
-        "check" => CliCommand::Check { directory, files: specific_files },
+        "check" => CliCommand::Check { directory, files: specific_files, json: sub_matches.get_flag("json") },
         "format" => CliCommand::Format { directory, files: specific_files },
         _ => unreachable!("Clap should have handled invalid commands"),
     };

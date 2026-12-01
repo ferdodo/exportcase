@@ -1,4 +1,4 @@
-use clap::{Command, Arg};
+use clap::{Command, Arg, ArgAction};
 
 pub fn define_cli() -> Command {
     Command::new("exportcase")
@@ -20,6 +20,12 @@ pub fn define_cli() -> Command {
                         .num_args(1..)
                         .value_delimiter(',')
                         .value_name("FILE")
+                )
+                .arg(
+                    Arg::new("json")
+                        .long("json")
+                        .help("Print the result as JSON")
+                        .action(ArgAction::SetTrue)
                 )
         )
         .subcommand(

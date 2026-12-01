@@ -43,6 +43,14 @@ Options:
 exportcase check ./src
 ```
 
+Use `--json` to print the result as a single JSON object, for scripts and CI:
+
+```bash
+exportcase check ./src --json
+```
+
+The JSON output contains `filesChecked`, `filesWithErrors`, `problemCount`, `diagnostics` (file, line, column, rule, problem, why, fix, suggestion) and `errors`. The exit code is still `1` when problems are found.
+
 ## Validation Rules
 
 Validation rules are documented at https://ferdodo.github.io/exportcase

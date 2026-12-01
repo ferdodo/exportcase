@@ -28,8 +28,8 @@ fn main() {
     let args = read_custom_command(cli_command);
     
     match args.command {
-        CliCommand::Check { directory, files } => {
-            check_command(directory, files);
+        CliCommand::Check { directory, files, json } => {
+            check_command(directory, files, json);
         },
         CliCommand::Format { directory, files } => {
             format_command(directory, files);
